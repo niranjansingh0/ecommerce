@@ -1,0 +1,85 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg: #f6f3ef;
+  --bg-elevated: rgba(255, 255, 255, 0.88);
+  --bg-muted: #ece6dc;
+  --text: #111827;
+  --text-soft: #475569;
+  --line: rgba(15, 23, 42, 0.12);
+  --brand: #f97316;
+  --brand-deep: #ea580c;
+  --accent: #0f766e;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --bg-elevated: rgba(17, 24, 39, 0.88);
+  --bg-muted: #131c2f;
+  --text: #f8fafc;
+  --text-soft: #94a3b8;
+  --line: rgba(148, 163, 184, 0.18);
+  --brand: #fb923c;
+  --brand-deep: #f97316;
+  --accent: #2dd4bf;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply min-h-screen bg-[var(--bg)] text-[var(--text)] antialiased;
+  background-image:
+    radial-gradient(circle at top left, rgba(249, 115, 22, 0.16), transparent 28%),
+    radial-gradient(circle at right 10%, rgba(45, 212, 191, 0.12), transparent 22%);
+}
+
+#root {
+  @apply min-h-screen;
+}
+
+.panel {
+  @apply border border-[var(--line)] bg-[var(--bg-elevated)] backdrop-blur;
+}
+
+.page-shell {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+.heading-display {
+  @apply font-display tracking-normal;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-xl bg-[var(--brand)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--brand-deep)];
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-xl border border-[var(--line)] px-5 py-3 text-sm font-semibold text-[var(--text)] transition hover:bg-[var(--bg-muted)];
+}
+
+.input-base {
+  @apply w-full rounded-xl border border-[var(--line)] bg-white/70 px-4 py-3 text-sm text-slate-900 outline-none ring-0 transition placeholder:text-slate-400 focus:border-[var(--brand)] dark:bg-slate-900/60 dark:text-slate-100 dark:placeholder:text-slate-500;
+}
+
+.animate-rise {
+  animation: rise 500ms ease both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
